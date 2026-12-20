@@ -1,0 +1,1 @@
+"""Equipment booking request API."""

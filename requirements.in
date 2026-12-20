@@ -1,0 +1,6 @@
+bcrypt
+fastapi
+pydantic>=2,<3
+PyJWT
+SQLAlchemy>=2,<3
+uvicorn

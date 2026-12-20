@@ -1,0 +1,21 @@
+services:
+  api:
+    build: .
+    environment:
+      DATABASE_PATH: /data/sqlite/bookings.db
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_TTL_SECONDS: ${JWT_TTL_SECONDS:-900}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - bookings-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  bookings-data:
